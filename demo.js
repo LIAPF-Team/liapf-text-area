@@ -1,0 +1,29 @@
+import '@okalit/demo-components';
+import './src/liapf-text-area.js';
+
+const demo = document.querySelector('#demo');
+
+demo.setComponents([
+  {
+    name: 'LiapfTextArea',
+    tag: 'liapf-text-area',
+    description: 'A component description',
+    import: () => import('./src/liapf-text-area.js'),
+    props: [
+      { value: { type: String, value: 'Lorem ipsum dolor sit amet' } },
+      { placeholder: { type: String, value: 'Enter your text here...' } },
+      { label: { type: String, value: 'Text Area' } },
+      { name: { type: String, value: 'text-area' } },
+      { rows: { type: Number, value: 4 } },
+      { disabled: { type: Boolean, value: false } },
+      { warning: { type: Boolean, value: false } },
+      { error: { type: Boolean, value: false } },
+      { 'error-message': { type: String, value: 'Error Message' } },
+    ],
+    slots: [],
+    events: [
+      'on:blur', 'on:focus', 'on:change'
+    ],
+    channels: [],
+  },
+]);

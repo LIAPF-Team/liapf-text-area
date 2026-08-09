@@ -1,0 +1,132 @@
+:host {
+    display: block;
+    font-family: var(--font);
+    /* Suavizado de fuentes para pantallas oscuras */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.textarea-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem; /* Compacto y técnico */
+}
+
+/* Etiquetas estilo HUD / Terminal Retro */
+label:not(.error-message) {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.error-message {
+    font-size: 0.7rem;
+    color: var(--secondary-color, rgb(255, 111, 145));
+    min-height: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: 0.2rem;
+    opacity: 0.9;
+    /* Sutil destello de error */
+    text-shadow: 0 0 8px rgba(255, 111, 145, 0.2); 
+}
+
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem 1.1rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--color-text, rgb(255, 255, 255));
+    background-color: var(--grey-color, rgb(19, 19, 19)); /* Fondo ligeramente gris contrastante */
+    
+    /* Borde sutil y elegante en reposo */
+    border: 1px solid rgba(255, 255, 255, 0.12); 
+    border-radius: 4px; /* Bordes técnicos afilados */
+    
+    outline: none;
+    caret-color: var(--primary-color, rgb(87, 164, 169)); /* Cursor neón */
+    
+    /* Ajustes específicos de Textarea */
+    resize: vertical; 
+    min-height: 80px; 
+    
+    /* Transiciones fluidas y veloces */
+    transition: 
+        border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+        background-color 0.2s ease;
+}
+
+/* Personalización de la selección de texto */
+textarea::selection {
+    background-color: rgba(87, 164, 169, 0.3);
+    color: var(--color-text, rgb(255, 255, 255));
+}
+
+/* Placeholder tecnológico */
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+    letter-spacing: 0.5px;
+}
+
+/* --- ESTADOS (Uso de :has() para iluminar las etiquetas dinámicamente) --- */
+
+/* Reacción al Focus (Efecto Neón Multicapa) */
+textarea:focus {
+    border-color: var(--primary-color, rgb(87, 164, 169));
+    background-color: var(--black-color, rgb(15, 15, 15)); /* Se oscurece al activarse */
+    box-shadow: 
+        0 0 0 1px var(--primary-color, rgb(87, 164, 169)),
+        0 0 14px rgba(87, 164, 169, 0.35);
+}
+
+/* Cuando el textarea tiene foco, la etiqueta superior reacciona */
+.textarea-wrapper:has(textarea:focus) label:not(.error-message) {
+    color: var(--primary-color, rgb(87, 164, 169));
+    text-shadow: 0 0 6px rgba(87, 164, 169, 0.5);
+}
+
+/* Estado Disabled */
+textarea:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-color: rgba(255, 255, 255, 0.05);
+    background-color: transparent;
+    box-shadow: none !important;
+}
+
+/* Estado de Advertencia (Warning) */
+.warning textarea {
+    border-color: rgba(255, 204, 0, 0.4);
+}
+.warning textarea:focus {
+    border-color: var(--warning-color, rgb(255, 204, 0));
+    box-shadow: 
+        0 0 0 1px var(--warning-color, rgb(255, 204, 0)),
+        0 0 14px rgba(255, 204, 0, 0.35);
+}
+.warning:has(textarea:focus) label:not(.error-message) {
+    color: var(--warning-color, rgb(255, 204, 0));
+    text-shadow: 0 0 6px rgba(255, 204, 0, 0.5);
+}
+
+/* Estado de Error */
+.error label:not(.error-message) {
+    color: var(--secondary-color, rgb(255, 111, 145));
+}
+.error textarea {
+    border-color: rgba(255, 111, 145, 0.4);
+}
+.error textarea:focus {
+    border-color: var(--secondary-color, rgb(255, 111, 145));
+    box-shadow: 
+        0 0 0 1px var(--secondary-color, rgb(255, 111, 145)),
+        0 0 14px rgba(255, 111, 145, 0.35);
+}
+.error:has(textarea:focus) label:not(.error-message) {
+    text-shadow: 0 0 6px rgba(255, 111, 145, 0.5);
+}
