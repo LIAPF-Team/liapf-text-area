@@ -1,6 +1,6 @@
 {
   "name": "liapf-text-area",
-  "description": "",
+  "description": "A custom text area component with support for labels, placeholders, and error/warning states.",
   "tag": "liapf-text-area",
   "files": ["liapf-text-area.js", "liapf-text-area.css"],
   "channels": [],

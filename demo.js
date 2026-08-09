@@ -7,7 +7,7 @@ demo.setComponents([
   {
     name: 'LiapfTextArea',
     tag: 'liapf-text-area',
-    description: 'A component description',
+    description: 'A custom text area component with support for labels, placeholders, and error/warning states.',
     import: () => import('./src/liapf-text-area.js'),
     props: [
       { value: { type: String, value: 'Lorem ipsum dolor sit amet' } },
