@@ -15,10 +15,12 @@ demo.setComponents([
       { label: { type: String, value: 'Text Area' } },
       { name: { type: String, value: 'text-area' } },
       { rows: { type: Number, value: 4 } },
+      { limit: { type: Number, value: 0  } },
       { disabled: { type: Boolean, value: false } },
       { warning: { type: Boolean, value: false } },
       { error: { type: Boolean, value: false } },
       { 'error-message': { type: String, value: 'Error Message' } },
+      { 'error-limit-message': { type: String, value: 'The permitted length has been exceeded' } }
     ],
     slots: [],
     events: [
